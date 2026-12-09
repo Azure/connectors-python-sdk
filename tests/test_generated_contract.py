@@ -47,13 +47,13 @@ def stub_client_names(path: Path) -> set[str]:
 
 
 def test_generated_inventory_has_only_root_connectors() -> None:
-    """Keep all 103 connectors at root without duplicate client namespaces."""
+    """Keep all generated connectors at root without duplicate namespaces."""
     connector_names = {
         path.stem
         for path in CONNECTOR_DIRECTORY.glob("*.py")
-        if not path.name.startswith("_")
+        if path.name not in {"__init__.py", "_client_registry.py"}
     }
-    assert len(connector_names) == 103
+    assert len(connector_names) == 1449
     assert connector_names == set(CLIENT_REGISTRY.values())
     assert not (CONNECTOR_DIRECTORY / "aio").exists()
     assert not (CONNECTOR_DIRECTORY / "sync").exists()
@@ -64,7 +64,7 @@ def test_generated_registry_and_type_stubs_cover_every_client() -> None:
     expected_registry = {
         generated_client_name(path): path.stem
         for path in sorted(CONNECTOR_DIRECTORY.glob("*.py"))
-        if not path.name.startswith("_")
+        if path.name not in {"__init__.py", "_client_registry.py"}
     }
     expected_client_names = set(expected_registry)
 
@@ -79,7 +79,7 @@ def test_generated_operations_have_structured_docstrings() -> None:
     connector_paths = sorted(CONNECTOR_DIRECTORY.glob("*.py"))
 
     for path in connector_paths:
-        if path.name.startswith("_"):
+        if path.name in {"__init__.py", "_client_registry.py"}:
             continue
 
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))

@@ -18,6 +18,11 @@ Type-safe Python clients for [Azure connectors](https://learn.microsoft.com/conn
 > SDK general availability does not change the availability, permissions, or
 > service limits of the Azure connector resources and services your app uses.
 
+**Unreleased catalog expansion:** This branch adds 1,346 generated async clients,
+bringing the catalog to 1,449 package-root exports. The 103 entries in the
+validated-connector table below retain their existing validation status; newly
+generated clients have not been independently tested against live services.
+
 For existing preview users, see [generated Python naming migration](docs/naming-migration.md)
 for renamed imports, types, members, and unchanged connection identities.
 
@@ -346,7 +351,7 @@ The following connectors have been generated and validated with comprehensive te
 | **Zoho Sign** | `azure.connectors.zoho_sign` | ✅ Complete | 🔄 SDK Generated |
 | **Zoho ZeptoMail** | `azure.connectors.zeptomail` | ✅ Complete | 🔄 SDK Generated |
 
-**Total:** 103 connectors supported
+**Validated connectors:** 103 of 1,449 generated clients (additional clients are not live-validated).
 
 See [ROADMAP.md](ROADMAP.md) for planned connector additions and [tests/README.md](tests/README.md) for detailed test coverage.
 

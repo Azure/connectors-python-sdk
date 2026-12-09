@@ -65,6 +65,11 @@ Remove-Item $tempFile -ErrorAction SilentlyContinue
 
 ### Step 2: Create Connection
 
+The names below are the 103 live-validated GA connectors. For all generated
+SDK clients (including newly added but not live-validated ones), consult
+`azure.connectors.CLIENT_REGISTRY` for Python import names and use the
+corresponding managed API identifier to create a connection.
+
 Supported SDK connector names: `arm`, `azuread`, `azureautomation`, `azureblob`, `azuredatafactory`, `azuredigitaltwins`, `azureeventgrid`, `azureiotcentral`, `azuremonitorlogs`, `azurequeues`, `azuretables`, `azurevm`, `box`, `campfire`, `clicksendsms`, `cloudconvert`, `cloudmersiveconvert`, `commondataservice`, `dataflows`, `dataflowssms`, `documentdb`, `docusign`, `docuware`, `dropbox`, `dynamicsax`, `elfsquaddata`, `etsy`, `eventbrite`, `eventhubs`, `excelonline`, `excelonlinebusiness`, `formstackforms`, `freshservice`, `ftp`, `github`, `googlecalendar`, `googledrive`, `googletasks`, `impexium`, `infusionsoft`, `insightly`, `jedoxodatahub`, `jira`, `keyvault`, `kusto`, `mailchimp`, `meetingroommap`, `microsoftbookings`, `microsoftforms`, `monday`, `mq`, `msgraphgroupsanduser`, `office365`, `office365groups`, `office365groupsmail`, `office365users`, `onedrive`, `onedriveforbusiness`, `onenote`, `orderful`, `outlook`, `pdfco`, `pipedrive`, `planner`, `plivo`, `plumsail`, `powerbi`, `projectplace`, `replicon`, `revai`, `rss`, `salesforce`, `seismicplanner`, `sendgrid`, `service-now`, `servicebus`, `sharepointonline`, `shifts`, `signinghub`, `slack`, `smtp`, `sql`, `starmind`, `starrezrestv1`, `tallyfy`, `teams`, `textrequest`, `ticketmaster`, `todo`, `trello`, `twitter`, `typeform`, `universalprint`, `visualstudioteamservices`, `waywedo`, `wdatp`, `webex`, `wordonlinebusiness`, `wordpress`, `yammer`, `zendesk`, `zeptomail`, `zohosign` (and any `Microsoft.Web/connections` connector name).
 
 ```powershell
