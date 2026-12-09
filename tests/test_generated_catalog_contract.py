@@ -40,7 +40,7 @@ assert connectors_package.__file__ is not None
 CONNECTOR_MODULE_NAMES = [
     path.stem
     for path in sorted(Path(connectors_package.__file__).parent.glob("*.py"))
-    if not path.name.startswith("_")
+    if path.name not in {"__init__.py", "_client_registry.py"}
 ]
 
 SHARED_PACKAGE_EXPORT_NAMES = {
@@ -110,7 +110,7 @@ def get_generated_client_type(connector_module: ModuleType) -> type[Any]:
 def test_package_exports_use_only_the_async_root_runtime() -> None:
     """Expose one async runtime without sync or aio namespace duplicates."""
     connector_directory = Path(connectors_package.__file__).parent
-    assert len(CONNECTOR_MODULE_NAMES) == 103
+    assert len(CONNECTOR_MODULE_NAMES) == 1449
     for directory in (
         connector_directory,
         connector_directory / "sdk",

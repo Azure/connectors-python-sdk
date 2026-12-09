@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add 1,346 async-only generated connector clients, with lazy root exports and
+  package type declarations, without regenerating the 103 shipped GA clients.
+  Generated from the scoped .NET catalog (#322) using the pinned BPM generator
+  revision `656f67eb80da002f2de7d9e67a395dd9ef62d23e` and the verified local
+  snapshot allowlist (1,439 candidates). Exclude 93 candidates with reproducible
+  syntax, lint, type, async-contract, or publication-screen findings; no raw Swagger responses are published.
+  These additional clients have not been live-service validated.
+
 ## [1.0.0] - 2026-11-16
 
 First generally available release of `azure-connectors`, with 103 async connector

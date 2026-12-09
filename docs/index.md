@@ -9,6 +9,11 @@ Build type-safe Python integrations with Azure managed connectors for services s
     SDK general availability does not change the availability or service limits
     of the Azure connector resources and services your app uses.
 
+!!! note "Unreleased generated catalog expansion"
+    This branch adds 1,346 async connector clients, bringing the package-root
+    catalog to 1,449. The original 103 GA clients remain unchanged. New clients
+    are generated from pinned snapshots and are not live-service validated.
+
 ## Install
 
 ```bash
