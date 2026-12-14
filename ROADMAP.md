@@ -10,7 +10,7 @@ This document tracks the development roadmap for the Azure Connectors Python SDK
 
 ## Current Status
 
-**Release target:** 1.0.0 general availability.
+**Next release:** [1.1.0](CHANGELOG.md#110---2026-12-14).
 Release preparation does not publish the package; the official release pipeline
 and partner-release/PyPI step remain required.
 
@@ -19,7 +19,7 @@ and partner-release/PyPI step remain required.
 | Core SDK | ✅ Complete — Async Azure Core pipelines, credentials, retries, paging, and polling |
 | Connectors | ✅ 103 connectors — See [README.md](README.md#validated-connectors) for per-connector validation status |
 | CI/CD | ✅ Complete — Automated tests, code quality checks, and package builds |
-| PyPI Publishing | Release workflow available; 1.0.0 publication pending |
+| PyPI Publishing | [1.0.0 available](https://pypi.org/project/azure-connectors/1.0.0/); 1.1.0 publication pending |
 | Documentation | ✅ Complete — README, samples, test docs, API reference docs |
 
 ### 1.0.0 Release Scope
@@ -70,11 +70,11 @@ SDK-type conversion belong to the separate Functions connector extension; see
 
 ### Goals
 
-- [ ] Publish the first stable `azure-connectors` release to PyPI
+- [x] Publish the first stable `azure-connectors` release to PyPI
   - [x] Package metadata and classifiers
   - [x] Version management workflow
   - [x] PyPI authentication setup
-  - [ ] First stable release (1.0.0), after release pipeline approval and publication
+  - [x] First stable release (1.0.0)
 - [x] Package distribution
   - [x] Wheel and source distribution builds
   - [x] GitHub Releases with artifacts
@@ -90,7 +90,7 @@ SDK-type conversion belong to the separate Functions connector extension; see
 |-----------|-------------|--------|
 | Documentation site and generated API reference | Available | ✅ Implemented |
 | 1.0.0 release preparation | November 16, 2026 | Version and release documentation updated |
-| 1.0.0 stable release to PyPI | November 2026 | Publication pending |
+| 1.0.0 stable release to PyPI | November 2026 | Published |
 
 ---
 
