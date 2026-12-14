@@ -5,7 +5,7 @@ This directory contains samples demonstrating how to use the Azure Connectors SD
 ## Prerequisites
 
 1. **Python 3.10+**
-2. **Azure Connectors SDK**: `pip install azure-connectors`
+2. **Azure Connectors SDK and Azure Identity**: `pip install -r requirements.txt`
 3. **Connection runtime URL** from Azure Portal
 
 ## Samples
