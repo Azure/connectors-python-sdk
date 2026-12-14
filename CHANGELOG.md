@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Removed `azure-identity` from the required runtime dependencies. The SDK accepts any `AsyncTokenCredential` or `AzureKeyCredential`; install `azure-identity` separately to use Azure Identity credentials. The `dev` extra and the sample `requirements.txt` still include it.
+
 ## [1.0.0] - 2026-11-16
 
 First generally available release of `azure-connectors`, with 103 async connector

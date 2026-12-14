@@ -29,7 +29,6 @@ classifiers = [
 dependencies = [
     "aiohttp>=3.9.0",
     "azure-core>=1.30.0",
-    "azure-identity>=1.17.0",
 ]
 
 [project.urls]
@@ -47,6 +46,7 @@ docs = [
     "mkdocstrings[python]>=0.29,<2",
 ]
 dev = [
+    "azure-identity>=1.17.0",
     "flake8>=6,<8",
     "mypy",
     "pytest",

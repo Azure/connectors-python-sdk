@@ -12,10 +12,10 @@ Build type-safe Python integrations with Azure managed connectors for services s
 ## Install
 
 ```bash
-python -m pip install azure-connectors
+python -m pip install azure-connectors azure-identity
 ```
 
-The SDK requires Python 3.10 or later and provides async-only root connector clients, typed models, and Azure Identity integration. Non-pageable responses return payload values; pageable operations return `AsyncItemPaged`. No synchronous mirror is provided, aligned with the .NET connector SDK.
+The SDK requires Python 3.10 or later and provides async-only root connector clients and typed models. It accepts any `AsyncTokenCredential` or `AzureKeyCredential`; install `azure-identity` separately to use Azure Identity credentials. Non-pageable responses return payload values; pageable operations return `AsyncItemPaged`. No synchronous mirror is provided, aligned with the .NET connector SDK.
 
 See the [generated Python naming migration](naming-migration.md) for updated
 module imports and public identifiers. Raw connection names and wire payloads

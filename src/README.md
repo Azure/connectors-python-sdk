@@ -9,8 +9,10 @@ such as Office 365, SharePoint, Teams, Dataverse, Salesforce, and GitHub.
 Requires Python 3.10 or later.
 
 ```bash
-pip install azure-connectors
+pip install azure-connectors azure-identity
 ```
+
+The SDK accepts any `AsyncTokenCredential` or `AzureKeyCredential`. The examples use `azure-identity`, which you install separately.
 
 ## Send an email
 

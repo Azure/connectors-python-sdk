@@ -72,6 +72,12 @@ Install from PyPI:
 pip install azure-connectors
 ```
 
+The examples below use Azure Identity credentials. Install the package separately:
+
+```bash
+pip install azure-identity
+```
+
 Or install with development dependencies:
 
 ```bash
