@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Changed
 
-- Removed `azure-identity` from the required runtime dependencies. The SDK accepts any `AsyncTokenCredential` or `AzureKeyCredential`; install `azure-identity` separately to use Azure Identity credentials. The `dev` extra and the sample `requirements.txt` still include it.
+- The SDK no longer installs `azure-identity` by default. If your app uses
+  `DefaultAzureCredential` or another Azure Identity credential, add
+  `azure-identity` to its dependencies. The `dev` extra and the sample
+  requirements still include it. ([#120](https://github.com/Azure/connectors-python-sdk/pull/120))
 
 ## [1.0.0] - 2026-11-16
 
@@ -380,7 +385,8 @@ the previews. Follow the [API migration guide](docs/migration-sync-aio.md) and
 - EditorConfig and VSCode settings
 - Pyproject.toml packaging configuration
 
-[Unreleased]: https://github.com/Azure/connectors-python-sdk/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/Azure/connectors-python-sdk/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/Azure/connectors-python-sdk/compare/74b7da6f484c18950cdfd3593568e38ad78bd766...1.1.0
 [1.0.0]: https://github.com/Azure/connectors-python-sdk/compare/0.5.0b1...1.0.0
 [0.5.0b1]: https://github.com/Azure/connectors-python-sdk/compare/0.4.0b1...0.5.0b1
 [0.4.0b1]: https://github.com/Azure/connectors-python-sdk/compare/0.3.0b2...0.4.0b1

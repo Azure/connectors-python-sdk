@@ -9,17 +9,17 @@
 Type-safe Python clients for [Azure connectors](https://learn.microsoft.com/connectors/connector-reference/) — call Office 365, SharePoint, Teams, Dataverse, and 1,000+ connectors directly from Azure Functions and other Python apps.
 
 > [!NOTE]
-> **1.0.0 — General availability**
+> **1.1.0: Azure Identity is optional**
 >
-> The first stable release includes 103 async connector clients for Python 3.10+.
-> Upgrading from a preview? Review the [1.0.0 release notes](CHANGELOG.md#100---2026-11-16),
-> [API migration guide](docs/migration-sync-aio.md), and
-> [generated naming migration](docs/naming-migration.md) before upgrading.
-> SDK general availability does not change the availability, permissions, or
-> service limits of the Azure connector resources and services your app uses.
+> If your app uses Azure Identity credentials, install `azure-identity` separately.
+> See the [1.1.0 release notes](CHANGELOG.md#110---2026-12-14).
 
-For existing preview users, see [generated Python naming migration](docs/naming-migration.md)
-for renamed imports, types, members, and unchanged connection identities.
+The SDK includes 103 async connector clients for Python 3.10+. If you're upgrading
+from a preview, see the [1.0.0 release notes](CHANGELOG.md#100---2026-11-16),
+[API migration guide](docs/migration-sync-aio.md), and
+[generated naming migration](docs/naming-migration.md).
+SDK releases do not change the availability, permissions, or service limits of
+the Azure connector resources and services your app uses.
 
 ## Why This SDK?
 
@@ -27,7 +27,7 @@ Azure provides a rich ecosystem of [managed connectors](https://learn.microsoft.
 
 - **Async-only clients** — Import clients from `azure.connectors.<connector>`; there is no synchronous mirror
 - **Type-safe operations** — Unsuffixed async operations expose type hints and comprehensive docstrings
-- **Built-in authentication** — Async Azure Identity credentials, managed identity, and Azure Core API keys
+- **Authentication** — Accepts Azure Core async token and API key credentials
 - **Resilient HTTP** — Configurable retries with exponential backoff for safe HTTP methods; unsafe methods make one attempt by default
 - **1,000+ connectors** — Any Azure managed connector available via API Hub can be generated
 
