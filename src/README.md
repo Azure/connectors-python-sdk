@@ -1,16 +1,20 @@
 # Azure Connectors Python SDK
 
-Type-safe, async Python clients for Azure managed connectors. Version 1.0.0 is
-the first generally available release, with 103 connector clients for services
-such as Office 365, SharePoint, Teams, Dataverse, Salesforce, and GitHub.
+Type-safe, async Python clients for Azure managed connectors. The SDK includes
+103 connector clients for services such as Office 365, SharePoint, Teams,
+Dataverse, Salesforce, and GitHub.
 
 ## Install
 
 Requires Python 3.10 or later.
 
 ```bash
-pip install azure-connectors
+pip install azure-connectors azure-identity
 ```
+
+The SDK accepts any `AsyncTokenCredential` or `AzureKeyCredential`. Starting
+with 1.1.0, it no longer installs `azure-identity` by default. The command above
+installs both packages so you can run the examples.
 
 ## Send an email
 

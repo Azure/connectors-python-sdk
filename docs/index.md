@@ -2,12 +2,14 @@
 
 Build type-safe Python integrations with Azure managed connectors for services such as Microsoft 365, Azure, Salesforce, and GitHub.
 
-!!! note "1.0.0 — General availability"
-    The first stable SDK release includes 103 async connector clients for Python 3.10+.
-    When upgrading from a preview, follow the [API migration](migration-sync-aio.md)
-    and [generated naming migration](naming-migration.md) guides.
-    SDK general availability does not change the availability or service limits
-    of the Azure connector resources and services your app uses.
+!!! note "1.1.0: Azure Identity is optional"
+    If your app uses Azure Identity credentials, install `azure-identity` separately.
+    See the [1.1.0 release notes](https://github.com/Azure/connectors-python-sdk/blob/main/CHANGELOG.md#110---2026-12-14).
+
+If you're upgrading from a preview, follow the [API migration](migration-sync-aio.md)
+and [generated naming migration](naming-migration.md) guides.
+SDK releases do not change the availability or service limits of the Azure
+connector resources and services your app uses.
 
 !!! note "Unreleased generated catalog expansion"
     This branch adds 1,346 async connector clients, bringing the package-root
@@ -17,10 +19,10 @@ Build type-safe Python integrations with Azure managed connectors for services s
 ## Install
 
 ```bash
-python -m pip install azure-connectors
+python -m pip install azure-connectors azure-identity
 ```
 
-The SDK requires Python 3.10 or later and provides async-only root connector clients, typed models, and Azure Identity integration. Non-pageable responses return payload values; pageable operations return `AsyncItemPaged`. No synchronous mirror is provided, aligned with the .NET connector SDK.
+The SDK requires Python 3.10 or later and provides async-only root connector clients and typed models. It accepts any `AsyncTokenCredential` or `AzureKeyCredential`; install `azure-identity` separately to use Azure Identity credentials. Non-pageable responses return payload values; pageable operations return `AsyncItemPaged`. No synchronous mirror is provided, aligned with the .NET connector SDK.
 
 See the [generated Python naming migration](naming-migration.md) for updated
 module imports and public identifiers. Raw connection names and wire payloads
