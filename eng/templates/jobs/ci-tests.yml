@@ -40,5 +40,8 @@ jobs:
           python -m pip install -U -e .[dev]
         displayName: 'Install dependencies'
       - bash: |
-          python -m pytest --cache-clear --cov=azure.connectors --cov-report=xml --cov-branch --cov-fail-under=70 tests
+          python -m pytest --cache-clear --cov=azure.connectors --cov-report=xml --cov-branch --cov-fail-under=70 --deselect=tests/test_code_quality.py::TestCodeQuality::test_mypy tests
         displayName: 'Test with pytest'
+      - bash: |
+          python -m pytest tests/test_code_quality.py::TestCodeQuality::test_mypy
+        displayName: 'Test mypy outside coverage'
