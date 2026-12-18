@@ -14,8 +14,14 @@ Type-safe Python clients for [Azure connectors](https://learn.microsoft.com/conn
 > If your app uses Azure Identity credentials, install `azure-identity` separately.
 > See the [1.1.0 release notes](CHANGELOG.md#110---2026-12-14).
 
-The SDK includes 103 async connector clients for Python 3.10+. If you're upgrading
-from a preview, see the [1.0.0 release notes](CHANGELOG.md#100---2026-11-16),
+**Unreleased catalog expansion:** This branch adds 1,346 generated async clients,
+bringing the catalog to 1,449 package-root exports. The 103 entries in the
+validated-connector table below retain their existing validation status; newly
+generated clients have not been independently tested against live services.
+
+The published 1.1.0 package includes 103 async connector clients for Python
+3.10+. If you're upgrading from a preview, see the
+[1.0.0 release notes](CHANGELOG.md#100---2026-11-16),
 [API migration guide](docs/migration-sync-aio.md), and
 [generated naming migration](docs/naming-migration.md).
 SDK releases do not change the availability, permissions, or service limits of
@@ -352,7 +358,7 @@ The following connectors have been generated and validated with comprehensive te
 | **Zoho Sign** | `azure.connectors.zoho_sign` | ✅ Complete | 🔄 SDK Generated |
 | **Zoho ZeptoMail** | `azure.connectors.zeptomail` | ✅ Complete | 🔄 SDK Generated |
 
-**Total:** 103 connectors supported
+**Validated connectors:** 103 of 1,449 generated clients (additional clients are not live-validated).
 
 See [ROADMAP.md](ROADMAP.md) for planned connector additions and [tests/README.md](tests/README.md) for detailed test coverage.
 

@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from scripts import generate_api_reference, validate_api_docs
+from scripts.api_docstring_links import normalize_docstring_links
 
 
 RENDERED_API_CONTENT = '<div class="doc doc-object doc-module"></div>'
@@ -169,3 +170,31 @@ def test_validate_api_docs_reports_stale_page(documentation_tree: Path) -> None:
     assert validate_api_docs.validate_api_docs(documentation_tree) == [
         "Unexpected connectors API pages: stale",
     ]
+
+
+def test_generated_docstrings_keep_valid_links_and_escape_broken_references() -> None:
+    """Render unusable Swagger paths and citations as text without losing content."""
+    description = (
+        "[relative](../details) and [absolute](/api/path), "
+        "[symbol] and [ValidModel] and [external](https://example.com) "
+        "and `inline [symbol]` and ```\n[code](/keep)\n```"
+    )
+    rendered = normalize_docstring_links(
+        description, normalize_bare_references=True,
+    )
+    assert "relative (`../details`)" in rendered
+    assert "absolute (`/api/path`)" in rendered
+    assert normalize_docstring_links("[multi\nline](/api/path)") == (
+        "multi\nline (`/api/path`)"
+    )
+    assert "`symbol`" in rendered
+    assert "[symbol]" in normalize_docstring_links(description)
+    assert "[ValidModel]" in rendered
+    assert normalize_docstring_links(
+        "[first] [second]", normalize_bare_references=True,
+    ) == "`first` `second`"
+    # Only the 16 known unresolved docstrings opt into bare-reference repair.
+    assert normalize_docstring_links("[valid][anchor]") == "[valid][anchor]"
+    assert "[external](https://example.com)" in rendered
+    assert "`inline [symbol]`" in rendered
+    assert "[code](/keep)" in rendered

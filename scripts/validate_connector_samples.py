@@ -11,6 +11,7 @@ import ast
 import importlib
 import importlib.util
 import inspect
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -636,6 +637,24 @@ def load_connector_modules(source_root: Path) -> dict[str, ModuleType]:
     return modules
 
 
+def validated_connector_modules(repo_root: Path) -> set[str]:
+    """Read the explicitly validated client inventory from the README table."""
+    readme = (repo_root / "README.md").read_text(encoding="utf-8")
+    heading = "## Validated Connectors\n"
+    if readme.count(heading) != 1:
+        raise ValueError("README must have one validated-connector section")
+
+    section = readme.split(heading, maxsplit=1)[1].split("\n## ", maxsplit=1)[0]
+    modules = re.findall(
+        r"^\|[^|]+\|\s*`(azure\.connectors\.[a-z_][a-z0-9_]*)`\s*\|",
+        section,
+        flags=re.MULTILINE,
+    )
+    if not modules or len(modules) != len(set(modules)):
+        raise ValueError("README validated-connector table is empty or duplicated")
+    return set(modules)
+
+
 def validate_samples(repo_root: Path) -> tuple[list[Path], list[ValidationIssue]]:
     """Validate every connector usage sample in the repository."""
     source_root = repo_root / "src"
@@ -653,12 +672,17 @@ def validate_samples(repo_root: Path) -> tuple[list[Path], list[ValidationIssue]
             )
         )
 
-    connector_root = source_root / "azure" / "connectors"
-    expected_connectors = {
-        f"azure.connectors.{path.stem}"
-        for path in connector_root.glob("*.py")
-        if not path.stem.startswith("_")
-    }
+    # Samples certify only the README's validated clients. Every generated client,
+    # including those without a live sample, is checked by the offline catalog tests.
+    expected_connectors = validated_connector_modules(repo_root)
+    for connector_name in sorted(expected_connectors - modules.keys()):
+        issues.append(
+            ValidationIssue(
+                sample_root,
+                1,
+                f"validated connector has no generated module: '{connector_name}'",
+            )
+        )
     sampled_connectors: dict[str, Path] = {}
 
     for sample_path in sample_paths:

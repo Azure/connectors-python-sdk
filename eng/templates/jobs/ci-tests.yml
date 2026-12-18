@@ -7,6 +7,7 @@ parameters:
 jobs:
   - job: "TestPython"
     displayName: "Run Connectors SDK Unit Tests"
+    timeoutInMinutes: 90
 
     pool:
       name: ${{ parameters.PoolName }}
@@ -40,5 +41,12 @@ jobs:
           python -m pip install -U -e .[dev]
         displayName: 'Install dependencies'
       - bash: |
-          python -m pytest --cache-clear --cov=azure.connectors --cov-report=xml --cov-branch --cov-fail-under=70 tests
+          # Instrument the SDK runtime only; covering the generated catalog exhausts agent memory.
+          python -m pytest --cache-clear --cov=azure.connectors.sdk --cov-report= --cov-branch --deselect=tests/test_code_quality.py::TestCodeQuality::test_mypy --ignore=tests/test_generated_catalog_contract.py tests
         displayName: 'Test with pytest'
+      - bash: |
+          python -m pytest --cov=azure.connectors.sdk --cov-append --cov-report=xml --cov-branch --cov-fail-under=70 tests/test_generated_catalog_contract.py
+        displayName: 'Test generated catalog with pytest'
+      - bash: |
+          python -m pytest tests/test_code_quality.py::TestCodeQuality::test_mypy
+        displayName: 'Test mypy outside coverage'
