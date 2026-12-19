@@ -51,6 +51,8 @@ plugins:
           options:
             annotations_path: brief
             docstring_style: google
+            extensions:
+              - scripts.api_docstring_extension.NormalizeConnectorDocstringLinks
             filters:
               - "!^_"
             heading_level: 2

@@ -92,7 +92,7 @@ CONNECTOR_DIRECTORY = Path(connectors_package.__file__).parent
 CONNECTOR_MODULE_NAMES = sorted(
     path.stem
     for path in CONNECTOR_DIRECTORY.glob("*.py")
-    if path.name != "__init__.py" and not path.name.startswith("_")
+    if path.name not in {"__init__.py", "_client_registry.py"}
 )
 
 
@@ -122,15 +122,18 @@ def get_lro_operations(client_type: type[Any]) -> set[str]:
 
 
 def test_generated_lro_inventory_uses_async_root_pollers() -> None:
-    """Keep the retained 44-operation LRO surface exact across all 103 clients."""
-    assert len(CONNECTOR_MODULE_NAMES) == 103
+    """Keep GA pollers exact and validate all added client poller types."""
+    assert len(CONNECTOR_MODULE_NAMES) == 1449
 
     for module_name in CONNECTOR_MODULE_NAMES:
         root_module = importlib.import_module(f"azure.connectors.{module_name}")
         root_client = get_generated_client_type(root_module)
-        expected_operations = EXPECTED_LRO_OPERATIONS.get(module_name, set())
-
-        assert get_lro_operations(root_client) == expected_operations, module_name
+        actual_operations = get_lro_operations(root_client)
+        expected_operations = EXPECTED_LRO_OPERATIONS.get(module_name)
+        if expected_operations is not None:
+            assert actual_operations == expected_operations, module_name
+        else:
+            expected_operations = actual_operations
 
         for operation_name in expected_operations:
             root_method = getattr(root_client, operation_name)

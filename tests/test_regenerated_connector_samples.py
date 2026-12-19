@@ -21,7 +21,9 @@ import pytest
 from azure.core.async_paging import AsyncItemPaged
 
 from azure.connectors.plivo import Sms
-from scripts.validate_connector_samples import SampleVisitor, validate_samples
+from scripts.validate_connector_samples import (
+    SampleVisitor, validate_samples, validated_connector_modules,
+)
 
 
 SAMPLE_DIRECTORY = (
@@ -85,6 +87,33 @@ def test_regenerated_connector_sample_imports(sample_path: Path) -> None:
 
     module = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(module)
+
+
+def test_validated_samples_cover_documented_clients() -> None:
+    """Require every README-validated connector to have a real checked sample."""
+    repo_root = Path(__file__).parent.parent
+    validated = validated_connector_modules(repo_root)
+    assert len(validated) == len(SAMPLE_PATHS) == 103
+
+    from azure.connectors import CLIENT_REGISTRY
+
+    assert validated <= {
+        f"azure.connectors.{module_name}"
+        for module_name in CLIENT_REGISTRY.values()
+    }
+
+
+def test_validated_connector_inventory_rejects_duplicate_rows(tmp_path: Path) -> None:
+    """Do not silently undercount duplicated or missing README inventory rows."""
+    readme = tmp_path / "README.md"
+    row = "| Connector | `azure.connectors.teams` | Complete | Generated |\n"
+    readme.write_text("## Validated Connectors\n" + row * 2, encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicated"):
+        validated_connector_modules(tmp_path)
+
+    readme.write_text("## Other Connectors\n" + row, encoding="utf-8")
+    with pytest.raises(ValueError, match="validated-connector section"):
+        validated_connector_modules(tmp_path)
 
 
 def test_all_connector_samples_match_generated_apis() -> None:
