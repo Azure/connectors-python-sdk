@@ -7,15 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-21
+
 ### Added
 
 - Add 1,346 async-only generated connector clients, with lazy root exports and
   package type declarations, without regenerating the 103 shipped GA clients.
+  The package now exports 1,449 connector clients.
   Generated from the scoped .NET catalog (#322) using the pinned BPM generator
   revision `656f67eb80da002f2de7d9e67a395dd9ef62d23e` and the verified local
   snapshot allowlist (1,439 candidates). Exclude 93 candidates with reproducible
   syntax, lint, type, async-contract, or publication-screen findings; no raw Swagger responses are published.
   These additional clients have not been live-service validated.
+  ([#119](https://github.com/Azure/connectors-python-sdk/pull/119))
 
 ## [1.1.0] - 2026-12-14
 
@@ -395,7 +399,8 @@ the previews. Follow the [API migration guide](docs/migration-sync-aio.md) and
 - EditorConfig and VSCode settings
 - Pyproject.toml packaging configuration
 
-[Unreleased]: https://github.com/Azure/connectors-python-sdk/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/Azure/connectors-python-sdk/compare/1.2.0...HEAD
+[1.2.0]: https://github.com/Azure/connectors-python-sdk/compare/8626100e6fe94c894e412539136fdef7f0b1020f...1.2.0
 [1.1.0]: https://github.com/Azure/connectors-python-sdk/compare/74b7da6f484c18950cdfd3593568e38ad78bd766...1.1.0
 [1.0.0]: https://github.com/Azure/connectors-python-sdk/compare/0.5.0b1...1.0.0
 [0.5.0b1]: https://github.com/Azure/connectors-python-sdk/compare/0.4.0b1...0.5.0b1

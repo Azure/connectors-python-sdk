@@ -2,19 +2,19 @@
 
 Build type-safe Python integrations with Azure managed connectors for services such as Microsoft 365, Azure, Salesforce, and GitHub.
 
-!!! note "1.1.0: Azure Identity is optional"
-    If your app uses Azure Identity credentials, install `azure-identity` separately.
-    See the [1.1.0 release notes](https://github.com/Azure/connectors-python-sdk/blob/main/CHANGELOG.md#110---2026-12-14).
+!!! note "1.2.0: 1,346 new connector clients"
+    This release adds 1,346 async connector clients, for 1,449 package-root
+    clients. The original 103 GA clients are unchanged. The new clients are
+    generated from pinned snapshots and have not been tested against live services.
+    See the [1.2.0 release notes](https://github.com/Azure/connectors-python-sdk/blob/main/CHANGELOG.md#120---2026-12-21).
+
+Starting with 1.1.0, the SDK no longer installs `azure-identity`. If your app
+uses Azure Identity credentials, install it separately.
 
 If you're upgrading from a preview, follow the [API migration](migration-sync-aio.md)
 and [generated naming migration](naming-migration.md) guides.
 SDK releases do not change the availability or service limits of the Azure
 connector resources and services your app uses.
-
-!!! note "Unreleased generated catalog expansion"
-    This branch adds 1,346 async connector clients, bringing the package-root
-    catalog to 1,449. The original 103 GA clients remain unchanged. New clients
-    are generated from pinned snapshots and are not live-service validated.
 
 ## Install
 

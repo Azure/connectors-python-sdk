@@ -9,18 +9,16 @@
 Type-safe Python clients for [Azure connectors](https://learn.microsoft.com/connectors/connector-reference/) — call Office 365, SharePoint, Teams, Dataverse, and 1,000+ connectors directly from Azure Functions and other Python apps.
 
 > [!NOTE]
-> **1.1.0: Azure Identity is optional**
+> **1.2.0: 1,346 new connector clients**
 >
-> If your app uses Azure Identity credentials, install `azure-identity` separately.
-> See the [1.1.0 release notes](CHANGELOG.md#110---2026-12-14).
+> This release adds 1,346 generated async clients, for 1,449 package-root exports.
+> The 103 clients in the [validated connectors](#validated-connectors) table are
+> unchanged. The new clients have not been tested against live services.
+> See the [1.2.0 release notes](CHANGELOG.md#120---2026-12-21).
 
-**Unreleased catalog expansion:** This branch adds 1,346 generated async clients,
-bringing the catalog to 1,449 package-root exports. The 103 entries in the
-validated-connector table below retain their existing validation status; newly
-generated clients have not been independently tested against live services.
-
-The published 1.1.0 package includes 103 async connector clients for Python
-3.10+. If you're upgrading from a preview, see the
+The SDK supports Python 3.10+. Starting with 1.1.0, it no longer installs
+`azure-identity`; install it separately if your app uses Azure Identity
+credentials. If you're upgrading from a preview, see the
 [1.0.0 release notes](CHANGELOG.md#100---2026-11-16),
 [API migration guide](docs/migration-sync-aio.md), and
 [generated naming migration](docs/naming-migration.md).
