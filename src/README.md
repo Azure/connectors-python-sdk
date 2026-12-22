@@ -1,8 +1,10 @@
 # Azure Connectors Python SDK
 
 Type-safe, async Python clients for Azure managed connectors. The SDK includes
-103 connector clients for services such as Office 365, SharePoint, Teams,
-Dataverse, Salesforce, and GitHub.
+1,449 connector clients for services such as Office 365, SharePoint, Teams,
+Dataverse, Salesforce, and GitHub. The 103 clients listed as validated in the
+[project README](https://github.com/Azure/connectors-python-sdk#validated-connectors)
+have been tested against live services; the 1,346 clients added in 1.2.0 have not.
 
 ## Install
 
