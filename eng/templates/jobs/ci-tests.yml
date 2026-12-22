@@ -42,8 +42,11 @@ jobs:
         displayName: 'Install dependencies'
       - bash: |
           # Instrument the SDK runtime only; covering the generated catalog exhausts agent memory.
-          python -m pytest --cache-clear --cov=azure.connectors.sdk --cov-report= --cov-branch --deselect=tests/test_code_quality.py::TestCodeQuality::test_mypy --ignore=tests/test_generated_catalog_contract.py tests
+          python -m pytest --cache-clear --cov=azure.connectors.sdk --cov-report= --cov-branch --deselect=tests/test_code_quality.py::TestCodeQuality::test_mypy --ignore=tests/test_generated_catalog_contract.py --ignore=tests/test_generated_lro_catalog_contract.py tests
         displayName: 'Test with pytest'
+      - bash: |
+          python -m pytest --cov=azure.connectors.sdk --cov-append --cov-report= --cov-branch tests/test_generated_lro_catalog_contract.py
+        displayName: 'Test generated LRO catalog with pytest'
       - bash: |
           python -m pytest --cov=azure.connectors.sdk --cov-append --cov-report=xml --cov-branch --cov-fail-under=70 tests/test_generated_catalog_contract.py
         displayName: 'Test generated catalog with pytest'
