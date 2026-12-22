@@ -10,16 +10,16 @@ This document tracks the development roadmap for the Azure Connectors Python SDK
 
 ## Current Status
 
-**Next release:** [1.1.0](CHANGELOG.md#110---2026-12-14).
+**Next release:** [1.2.0](CHANGELOG.md#120---2026-12-21).
 Release preparation does not publish the package; the official release pipeline
 and partner-release/PyPI step remain required.
 
 | Component | Status |
 |-----------|--------|
 | Core SDK | ✅ Complete — Async Azure Core pipelines, credentials, retries, paging, and polling |
-| Connectors | ✅ 103 connectors — See [README.md](README.md#validated-connectors) for per-connector validation status |
+| Connectors | ✅ 1,449 connector clients, 103 live-validated — See [README.md](README.md#validated-connectors) for per-connector validation status |
 | CI/CD | ✅ Complete — Automated tests, code quality checks, and package builds |
-| PyPI Publishing | [1.0.0 available](https://pypi.org/project/azure-connectors/1.0.0/); 1.1.0 publication pending |
+| PyPI Publishing | [1.1.0 available](https://pypi.org/project/azure-connectors/1.1.0/); 1.2.0 publication pending |
 | Documentation | ✅ Complete — README, samples, test docs, API reference docs |
 
 ### 1.0.0 Release Scope
